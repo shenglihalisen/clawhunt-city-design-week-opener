@@ -2,6 +2,8 @@
 
 ![首屏截图](evidence/shot_1440.png)
 
+![768px](evidence/shot_768.png) · ![390px](evidence/shot_390.png)
+
 
 给虚构的「城市设计周 2026」做的一支 8 秒片头，四拍：框线 → 主标题 → 色带与日期 → 落版。整支片子是 `drawFrame(t)` 在 1280×720 画布上逐帧算出来的，同一毫秒永远同一帧，随时能定格看。
 
@@ -47,6 +49,8 @@
 - 淡入 260 ms，淡出 240 ms（背景色遮罩）。
 - 缓动只有 `easeOutCubic` 和 `easeInOutCubic` 两条。
 - 全部文案见 `tokens.json` 的 `typography` 字段。
+
+> 逐条验收自查：[ACCEPTANCE.md](ACCEPTANCE.md)
 
 ## 已知边界
 
