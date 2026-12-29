@@ -1,7 +1,7 @@
 {
  "task": "city-design-week-opener",
- "checks_total": 75,
- "passed": 75,
+ "checks_total": 79,
+ "passed": 79,
  "all_passed": true,
  "checks": [
   {
@@ -172,7 +172,7 @@
   {
    "name": "play advances the timeline",
    "ok": true,
-   "detail": "599.9999999999998"
+   "detail": "583.3000000000001"
   },
   {
    "name": "play button label switches to pause",
@@ -182,7 +182,7 @@
   {
    "name": "pause freezes the timeline",
    "ok": true,
-   "detail": "(616.6000000000001, 616.6000000000001)"
+   "detail": "(583.3000000000001, 583.3000000000001)"
   },
   {
    "name": "reset returns to t=0 paused",
@@ -237,7 +237,7 @@
   {
    "name": "export frame produces a PNG data URL (> 20k chars)",
    "ok": true,
-   "detail": "{'t': 5450, 'len': 60470, 'head': 'data:image/png;base64,iVBORw0K'}"
+   "detail": "{'t': 5483.4, 'len': 58338, 'head': 'data:image/png;base64,iVBORw0K'}"
   },
   {
    "name": "export status message shown",
@@ -378,6 +378,26 @@
    "name": "edge: ?t beyond duration clamps to 8000",
    "ok": true,
    "detail": "8000"
+  },
+  {
+   "name": "markup: <html lang> and viewport meta present",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "markup: no inline onclick handlers",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a11y: every control stays in the tab order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "stability: sceneIndex monotonic and drawAt over 81 frames",
+   "ok": true,
+   "detail": ""
   }
  ],
  "reference_similarity": 1.0,

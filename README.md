@@ -35,7 +35,7 @@
 
 | 项 | 结果 |
 |---|---|
-| `python tools/verify.py` | 75/75 |
+| `python tools/verify.py` | 79/79 |
 | 5 张分镜帧 vs `?clean=1&t=` 实拍 | 全部 1.0000 |
 | `sceneIndexAt` Python 复算 | 9 个边界时刻一致；缓动差 < 1e-9 |
 | `?clean=1&t=2700` 两次加载 | 截图 SHA 一致（54183d9c…） |
@@ -60,4 +60,4 @@ MIT。活动名、文案、节拍、代码、分镜帧均为原创；活动为�
 
 ---
 
-**English.** An 8-second, four-beat title opener for the fictional City Design Week 2026, drawn on a 1280×720 Canvas 2D by a pure `drawFrame(t)`: corner brackets, a staggered five-character Chinese title, a diagonal-striped accent band sweeping across with dates, and an end lockup. Five storyboard frames are checked pixel-wise by `python tools/verify.py` (75/75). MIT.
+**English.** An 8-second, four-beat title opener for the fictional City Design Week 2026, drawn on a 1280×720 Canvas 2D by a pure `drawFrame(t)`: corner brackets, a staggered five-character Chinese title, a diagonal-striped accent band sweeping across with dates, and an end lockup. Five storyboard frames are checked pixel-wise by `python tools/verify.py` (79/79). MIT.
