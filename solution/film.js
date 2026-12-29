@@ -11,7 +11,7 @@
   var CHAPTERS = [
     { id: "s1", name: "开场框线", start: 0, end: 1600, headline: "2026 · 城市设计周", sub: "框线与引题" },
     { id: "s2", name: "主标题", start: 1600, end: 3600, headline: "城市设计周", sub: "CITY DESIGN WEEK · 2026" },
-    { id: "s3", name: "色带横扫与日期", start: 3600, end: 5600, headline: "05.16 — 05.24", sub: "乌鲁木齐 · 红山会展中心" },
+    { id: "s3", name: "色带横扫与日期", start: 3600, end: 5600, headline: "05.16 — 05.24", sub: "上海 · 滨江艺术中心" },
     { id: "s4", name: "落版", start: 5600, end: 8000, headline: "CITY DESIGN WEEK", sub: "向新而建 · BUILD FORWARD" }
   ];
 
@@ -142,7 +142,7 @@
       ctx.stroke();
       ctx.restore();
       text("05.16 — 05.24", 640, 352 + (1 - a1) * 26, 88, "700", COL.paper, a1, "center");
-      text("乌鲁木齐 · 红山会展中心", 640, 426 + (1 - a1) * 18, 38, "400", COL.muted, easeOutCubic(seg(t, 4700, 5400)), "center");
+      text("上海 · 滨江艺术中心", 640, 426 + (1 - a1) * 18, 38, "400", COL.muted, easeOutCubic(seg(t, 4700, 5400)), "center");
     }
   }
 

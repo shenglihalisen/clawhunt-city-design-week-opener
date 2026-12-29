@@ -172,7 +172,7 @@
   {
    "name": "play advances the timeline",
    "ok": true,
-   "detail": "616.6000000000004"
+   "detail": "583.1999999999998"
   },
   {
    "name": "play button label switches to pause",
@@ -182,7 +182,7 @@
   {
    "name": "pause freezes the timeline",
    "ok": true,
-   "detail": "(666.7000000000003, 666.7000000000003)"
+   "detail": "(616.5999999999999, 616.5999999999999)"
   },
   {
    "name": "reset returns to t=0 paused",
@@ -237,7 +237,7 @@
   {
    "name": "export frame produces a PNG data URL (> 20k chars)",
    "ok": true,
-   "detail": "{'t': 5449.800000000001, 'len': 137942, 'head': 'data:image/png;base64,iVBORw0K'}"
+   "detail": "{'t': 5450, 'len': 176330, 'head': 'data:image/png;base64,iVBORw0K'}"
   },
   {
    "name": "export status message shown",
