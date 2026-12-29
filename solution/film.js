@@ -175,6 +175,67 @@
     text("2026.05.16 — 05.24", 640, 690, 14, "400", COL.muted, easeOutCubic(seg(t, 6900, 7400)) * 0.8, "center", 3);
   }
 
+
+  // ---------- art pass (deterministic, depends only on t) ----------
+  function polish(idx, t) {
+    var vg = ctx.createRadialGradient(640, 360, 300, 640, 360, 820);
+    vg.addColorStop(0, "rgba(0,0,0,0)");
+    vg.addColorStop(1, "rgba(0,0,0,0.42)");
+    ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+    text("城市设计周 2026 · 开场片头", 64, 688, 11, "400", COL.muted, 0.55, "left", 2);
+    var sec = t / 1000, mm = Math.floor(sec / 60), ss = sec - mm * 60;
+    var tc = "00:0" + mm + ":" + (ss < 10 ? "0" : "") + ss.toFixed(1) + " / 00:08.0";
+    text(tc, 1216, 688, 11, "400", COL.muted, 0.55, "right", 1);
+
+    if (idx === 0) {
+      var ga = easeOutCubic(seg(t, 0, 1200));
+      var gg = ctx.createRadialGradient(640, 350, 30, 640, 350, 520);
+      gg.addColorStop(0, rgba(COL.accent, 0.10 * ga));
+      gg.addColorStop(1, rgba(COL.accent, 0));
+      ctx.fillStyle = gg; ctx.fillRect(0, 0, W, H);
+      for (var i = 0; i < 4; i++) {
+        ctx.beginPath();
+        ctx.fillStyle = i === 0 ? COL.accent : rgba(COL.muted, 0.35);
+        ctx.arc(610 + i * 20, 640, 3, 0, Math.PI * 2); ctx.fill();
+      }
+    } else if (idx === 1) {
+      var a2 = easeOutCubic(seg(t, 1650, 2300));
+      if (a2 > 0) {
+        ctx.save(); ctx.globalAlpha = a2 * 0.9;
+        ctx.strokeStyle = COL.accent; ctx.lineWidth = 2;
+        var x1 = 250, x2 = 1030, y1 = 236, y2 = 420, L = 26;
+        [[x1, y1, 1, 1], [x2, y1, -1, 1], [x2, y2, -1, -1], [x1, y2, 1, -1]].forEach(function (c) {
+          ctx.beginPath(); ctx.moveTo(c[0] + c[2] * L, c[1]); ctx.lineTo(c[0], c[1]); ctx.lineTo(c[0], c[1] + c[3] * L); ctx.stroke();
+        });
+        ctx.fillStyle = COL.accent; ctx.fillRect(286, 442, 8, 8);
+        ctx.restore();
+      }
+    } else if (idx === 2) {
+      var a3 = easeOutCubic(seg(t, 4300, 5100));
+      if (a3 > 0) {
+        ctx.save(); ctx.globalAlpha = a3 * 0.9;
+        ctx.strokeStyle = COL.accent2; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(132, 232); ctx.lineTo(212, 232); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(1068, 232); ctx.lineTo(1148, 232); ctx.stroke();
+        for (var k = 0; k < 24; k++) {
+          ctx.fillStyle = k % 6 === 0 ? COL.accent : "rgba(125,138,156,0.5)";
+          ctx.beginPath(); ctx.arc(212 + k * 36, 560, k % 6 === 0 ? 3 : 2, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+      }
+    } else if (idx === 3) {
+      var a4 = easeOutCubic(seg(t, 5650, 6300));
+      if (a4 > 0) {
+        ctx.save(); ctx.globalAlpha = a4 * 0.55;
+        for (var yy = 0; yy < 6; yy++) for (var xx = 0; xx < 16; xx++) {
+          ctx.fillStyle = "rgba(125,138,156,0.35)";
+          ctx.beginPath(); ctx.arc(226 + xx * 52, 120 + yy * 22, 1.6, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+      }
+    }
+  }
+
   var SCENES = [drawS1, drawS2, drawS3, drawS4];
 
   function drawFrame(t) {
@@ -189,6 +250,7 @@
     ctx.save();
     ctx.globalAlpha = fin;
     SCENES[idx](t);
+    polish(idx, t);
     ctx.restore();
     var tail = easeOutCubic(seg(t, sc.end - 240, sc.end));
     if (tail > 0.001) {

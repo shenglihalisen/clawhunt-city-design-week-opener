@@ -40,7 +40,7 @@
 | `python tools/verify.py` | 79/79 |
 | 5 张分镜帧 vs `?clean=1&t=` 实拍 | 全部 1.0000 |
 | `sceneIndexAt` Python 复算 | 9 个边界时刻一致；缓动差 < 1e-9 |
-| `?clean=1&t=2700` 两次加载 | 截图 SHA 一致（54183d9c…） |
+| `?clean=1&t=2700` 两次加载 | 截图 SHA 一致（8be63634bc2a03bb…） |
 | 390 / 768 / 1440 视口 | 无横向滚动 |
 
 ## 说明
