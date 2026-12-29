@@ -1,5 +1,8 @@
 # 城市设计周 2026 · 8 秒开场片头
 
+![首屏截图](evidence/shot_1440.png)
+
+
 给虚构的「城市设计周 2026」做的一支 8 秒片头，四拍：框线 → 主标题 → 色带与日期 → 落版。整支片子是 `drawFrame(t)` 在 1280×720 画布上逐帧算出来的，同一毫秒永远同一帧，随时能定格看。
 
 ## 怎么播
@@ -32,7 +35,7 @@
 
 | 项 | 结果 |
 |---|---|
-| `python tools/verify.py` | 68/68 |
+| `python tools/verify.py` | 75/75 |
 | 5 张分镜帧 vs `?clean=1&t=` 实拍 | 全部 1.0000 |
 | `sceneIndexAt` Python 复算 | 9 个边界时刻一致；缓动差 < 1e-9 |
 | `?clean=1&t=2700` 两次加载 | 截图 SHA 一致（54183d9c…） |
@@ -45,10 +48,16 @@
 - 缓动只有 `easeOutCubic` 和 `easeInOutCubic` 两条。
 - 全部文案见 `tokens.json` 的 `typography` 字段。
 
+## 已知边界
+
+- 分镜参考帧只取 5 个采样时刻，不是逐帧录像。
+- 字体使用系统字体栈，不同系统字形可能略有差异。
+- 活动名与文案为虚构示例，不代表真实活动。
+
 ## 授权
 
 MIT。活动名、文案、节拍、代码、分镜帧均为原创；活动为虚构示例。详见 `PROVENANCE.md`。
 
 ---
 
-**English.** An 8-second, four-beat title opener for the fictional City Design Week 2026, drawn on a 1280×720 Canvas 2D by a pure `drawFrame(t)`: corner brackets, a staggered five-character Chinese title, a diagonal-striped accent band sweeping across with dates, and an end lockup. Five storyboard frames are checked pixel-wise by `python tools/verify.py` (68/68). MIT.
+**English.** An 8-second, four-beat title opener for the fictional City Design Week 2026, drawn on a 1280×720 Canvas 2D by a pure `drawFrame(t)`: corner brackets, a staggered five-character Chinese title, a diagonal-striped accent band sweeping across with dates, and an end lockup. Five storyboard frames are checked pixel-wise by `python tools/verify.py` (75/75). MIT.
